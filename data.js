@@ -198,7 +198,7 @@ window.SITE_DATA = {
       category: "Birlikte",
       aspect: "portrait",
       objectPosition: "55% 50%",
-      note: "Her buluşmamızdan küçük bir hatıra gibi sakladığım özel ayna pozumuz.",
+      note: "Valla balım ne yazabilirim bilemedim AI da saçma bişi yazmış :))) Kontrol ediyom düzeltiyom bill yaniii",
       image: "assets/photos/photo-05-sommario-ayna.jpg",
       unlockAt: "2026-12-25T00:00:00",
       unlockLabel: "25 Aralık · 00:00",
