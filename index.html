@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Yılımız &amp; Yeni Yılımız Kutlu Olsun ✨</title>
+  <meta name="description" content="Birinci yılımız ve 2027 yeni yıl gecesi için özel olarak hazırlanmış anı, fotoğraf ve müzik sitesi." />
+  <meta name="theme-color" content="#0d0a10" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Snow, Bokeh & New Year Fireworks Layer -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Cinematic 3D Split-Door Entrance Curtain -->
+  <div id="entranceVeil" class="entrance-veil" role="dialog" aria-modal="true" aria-labelledby="entranceTitle">
+    <div class="entrance-door door-left" aria-hidden="true"></div>
+    <div class="entrance-door door-right" aria-hidden="true"></div>
+    <div class="entrance-glow" aria-hidden="true"></div>
+    <div class="entrance-stage-3d">
+      <div class="entrance-card" id="entranceCard">
+        <div class="tilt-glare" aria-hidden="true"></div>
+        <div class="entrance-seal entrance-layer-seal" aria-hidden="true">
+          <span class="seal-ring"></span>
+          <span class="seal-monogram" id="entranceSealText">1. Yıl</span>
+        </div>
+        <p class="entrance-kicker entrance-layer-mid" id="entranceKicker">2026'nın En Güzel Hediyesine</p>
+        <h1 class="entrance-title entrance-layer-title" id="entranceTitle">Sana Küçük Bir Sürprizim Var</h1>
+        <p class="entrance-subtitle entrance-layer-mid" id="entranceSubtitle">
+          İlk yılımızın en güzel anıları, şarkılarımız ve yeni yıla dair küçük bir mektup...
+        </p>
+        <div class="entrance-actions entrance-layer-actions">
+          <button id="openWithMusicBtn" class="btn btn-gold" type="button">
+            <span class="btn-sparkle" aria-hidden="true">✨</span>
+            <span id="openWithMusicLabel">Sürprizi Aç &amp; Müziği Başlat</span>
+          </button>
+          <button id="openSilentBtn" class="btn btn-ghost" type="button">
+            <span id="openSilentLabel">Sessiz Devam Et</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header id="siteHeader" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sayfa başına dön">
+        <span class="brand-dot" aria-hidden="true">✦</span>
+        <span class="brand-text" id="brandText">2027</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Bölüm bağlantıları">
+        <a href="#hikayemiz">Hikâyemiz</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#sarkilarimiz">Şarkılarımız</a>
+        <a href="#notlar">Notlar</a>
+        <a href="#mektup">Mektup</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="navFireworksBtn"
+          class="icon-pill"
+          type="button"
+          title="Havai fişekleri başlat"
+          aria-label="Havai fişekleri başlat"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-label="Menüyü aç veya kapat"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <h1 class="hero-title" id="heroTitle">
+            Seninle Geçen İlk Yıl,<br />Hayatımın En Güzel Yılıydı.
+          </h1>
+
+          <!-- Live 2027 Countdown -->
+          <div class="counters-stack">
+            <div class="counter-card countdown-card">
+              <div class="counter-header">
+                <span class="counter-dot gold" aria-hidden="true"></span>
+                <span class="counter-label" id="countdownLabel">2027'ye kalan süre</span>
+              </div>
+              <div class="counter-values" id="newYearCountdown" aria-live="polite">
+                <div class="c-unit"><strong data-cd="days">00</strong><span>Gün</span></div>
+                <div class="c-unit"><strong data-cd="hours">00</strong><span>Saat</span></div>
+                <div class="c-unit"><strong data-cd="minutes">00</strong><span>Dk</span></div>
+                <div class="c-unit"><strong data-cd="seconds">00</strong><span>Sn</span></div>
+              </div>
+              <p class="countdown-done hidden" id="countdownDone"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-3d-stage">
+            <div class="hero-frame" id="heroFrame">
+              <div class="hero-frame-glow" aria-hidden="true"></div>
+              <div class="hero-frame-orbit" aria-hidden="true"></div>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="hero-photo-wrap">
+                <img id="heroImage" src="" alt="Birlikte yeni yıla" loading="eager" />
+                <div class="hero-photo-sheen" aria-hidden="true"></div>
+              </div>
+              <div class="hero-frame-meta">
+                <span class="hero-photo-caption" id="heroPhotoCaption">Yeni yıla el ele — Örnek Görsel</span>
+                <span class="hero-date-pill" id="heroPhotoDate">Aralık 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="hikayemiz" class="section timeline-section" aria-labelledby="timelineHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="timelineHeading">İlk Yılımızın Hikâyesi</h2>
+          <p class="section-desc">Seninle geçirdiğim her anı bana ne kadar mutlu ettiğini hatırlatan küçük notlar.</p>
+        </div>
+
+        <div class="timeline" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="section gallery-section" aria-labelledby="galleryHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="galleryHeading">Anılar Galerisi</h2>
+          <p class="section-desc">Her fotoğrafın arkasında küçük bir not saklı. Büyütmek için üzerine dokun.</p>
+        </div>
+
+        <div class="gallery-unlock-progress hidden" id="galleryUnlockProgress" role="status" aria-live="polite"></div>
+
+        <div class="gallery-toolbar reveal">
+          <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="Galeri filtreleri"></div>
+          <div class="view-toggle" role="group" aria-label="Görünüm modu">
+            <button id="galleryMode3dBtn" class="view-btn is-active" type="button" aria-pressed="true">
+              3D Sahne
+            </button>
+            <button id="galleryModeGridBtn" class="view-btn" type="button" aria-pressed="false">
+              Izgara
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Photo Carousel / Coverflow Stage -->
+        <div class="gallery-3d-wrapper reveal" id="gallery3dWrapper">
+          <div
+            class="gallery-3d-stage"
+            id="gallery3dStage"
+            tabindex="0"
+            role="region"
+            aria-label="3 boyutlu fotoğraf galerisi — döndürmek için sürükle veya ok tuşlarını kullan"
+          >
+            <div class="gallery-3d-floor" aria-hidden="true"></div>
+            <div class="carousel-3d-ring" id="carousel3dRing"></div>
+          </div>
+
+          <div class="gallery-3d-controls">
+            <button id="carouselPrevBtn" class="ctrl-btn" type="button" aria-label="Önceki fotoğraf">‹</button>
+            <button id="carouselAutoBtn" class="btn btn-ghost btn-sm carousel-auto-btn is-active" type="button" aria-pressed="true">
+              <span aria-hidden="true">⟳</span>
+              <span id="carouselAutoLabel">Otomatik Döndür: Açık</span>
+            </button>
+            <button id="carouselNextBtn" class="ctrl-btn" type="button" aria-label="Sonraki fotoğraf">›</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid hidden" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Vinyl Music Player Section -->
+    <section id="sarkilarimiz" class="section music-section" aria-labelledby="musicHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="musicHeading">Bizim Şarkılarımız</h2>
+          <p class="section-desc">İlk yılımızın ve bizim hikâyemizin en sevdiğimiz 5 şarkısı.</p>
+        </div>
+
+        <div class="player-shell reveal">
+          <!-- Sculpted 3D Isometric Vinyl Turntable -->
+          <div class="turntable-stage">
+            <div class="turntable-3d-stage">
+              <div class="turntable-plinth" id="turntablePlinth">
+                <div class="turntable-bevel-shadow" aria-hidden="true"></div>
+                <div class="vinyl-platter-3d" aria-hidden="true">
+                  <div class="vinyl-disc" id="vinylDisc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-shine"></div>
+                    <div class="vinyl-label">
+                      <img id="vinylCoverImg" src="" alt="" />
+                      <span class="vinyl-spindle"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tonearm" id="tonearm" aria-hidden="true">
+                  <div class="tonearm-base"></div>
+                  <div class="tonearm-arm"></div>
+                  <div class="tonearm-head"></div>
+                </div>
+                <div class="vinyl-notes-3d" id="vinylNotes" aria-hidden="true">
+                  <span>♪</span>
+                  <span>♫</span>
+                  <span>✦</span>
+                </div>
+                <span class="plinth-led" id="plinthLed" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Tracklist -->
+          <div class="player-panel">
+            <div class="now-playing-meta">
+              <span class="track-album" id="trackAlbum">Bizim Şarkılarımız</span>
+              <h3 class="track-title" id="trackTitle">Dilerim Ki</h3>
+              <p class="track-artist" id="trackArtist">Dolu Kadehi Ters Tut</p>
+              <blockquote class="track-memory" id="trackMemory">
+                “2027'ye girerken en güzel dileğim hep seninle yan yana olmak...”
+              </blockquote>
+              <a
+                id="trackExternalLink"
+                class="external-track-link hidden"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Spotify / YouTube'da Dinle ↗
+              </a>
+            </div>
+
+            <!-- Scrubber -->
+            <div class="progress-wrap">
+              <span class="time-text" id="currentTime">0:00</span>
+              <input
+                type="range"
+                id="seekBar"
+                class="range-slider"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+                aria-label="Şarkıda ilerleme"
+              />
+              <span class="time-text" id="totalDuration">0:00</span>
+            </div>
+
+            <!-- Transport Controls -->
+            <div class="controls-row">
+              <div class="transport-buttons">
+                <button id="prevTrackBtn" class="ctrl-btn" type="button" aria-label="Önceki şarkı">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z" />
+                  </svg>
+                </button>
+                <button id="playPauseBtn" class="ctrl-btn ctrl-play" type="button" aria-label="Oynat veya duraklat">
+                  <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                </button>
+                <button id="nextTrackBtn" class="ctrl-btn" type="button" aria-label="Sonraki şarkı">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="volume-control">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <input
+                  type="range"
+                  id="volumeBar"
+                  class="range-slider volume-slider"
+                  min="0"
+                  max="1"
+                  step="0.02"
+                  value="0.72"
+                  aria-label="Ses düzeyi"
+                />
+              </div>
+            </div>
+
+            <!-- Playlist -->
+            <div class="tracklist" id="trackList" role="list" aria-label="Şarkı listesi"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flip Cards Section -->
+    <section id="notlar" class="section notes-section" aria-labelledby="notesHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="notesHeading">Seninle İlgili En Sevdiğim 6 Şey</h2>
+          <p class="section-desc">Her kartta sana bırakılmış küçük bir not var. Çevirmek için tıkla.</p>
+        </div>
+
+        <div class="lock-host" id="notesLockHost">
+          <div class="lockable-body" id="notesLockBody">
+            <div class="flip-grid" id="loveCardsGrid"></div>
+          </div>
+
+          <button id="notesLockOverlay" class="time-lock-overlay hidden" type="button" aria-label="Sürpriz notlar yılbaşına kadar kilitli">
+            <div class="lock-card-3d">
+              <div class="lock-emblem-3d" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <span class="lock-date-tag" id="notesLockDateLabel">31 Aralık 2026 · 00:00</span>
+              <h3 class="lock-card-title" id="notesLockTitle">Sana Özel 6 Sürpriz Not</h3>
+              <p class="lock-card-desc" id="notesLockDesc">Tüm fotoğraflar tamamlandıktan sonra 6 notun hepsi tek seferde açılacak.</p>
+              <div class="lock-countdown-chip" data-countdown-target="notes">--g · --s · --dk · --sn</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wax-Sealed Love Letter Section -->
+    <section id="mektup" class="section letter-section" aria-labelledby="letterHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" id="letterHeading">Yeni Yıl Mektubu</h2>
+          <p class="section-desc" id="letterSectionDesc">Kapağın üzerindeki altın mühre dokun ve zarfı aç.</p>
+        </div>
+
+        <div class="envelope-stage reveal" id="envelopeStage">
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope-back" aria-hidden="true"></div>
+            <div class="envelope-pocket" aria-hidden="true">
+              <span class="envelope-to" id="envelopeLabel">Sadece Senin İçin</span>
+            </div>
+            <div class="envelope-flap" id="envelopeFlap" aria-hidden="true"></div>
+            <button
+              id="waxSealBtn"
+              class="wax-seal-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="letterPaper"
+            >
+              <svg id="waxSealLockIcon" class="wax-seal-lock hidden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2.5" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              <span class="wax-seal-text" id="waxSealText">Aç</span>
+            </button>
+          </div>
+          <p class="envelope-hint" id="envelopeHint">Mührü açmak için zarfa tıkla</p>
+          <div id="letterLockBanner" class="letter-lock-banner hidden" role="status" aria-live="polite">
+            <span class="lock-date-tag" id="letterLockDateLabel">1 Ocak 2027 · 00:00</span>
+            <p class="letter-lock-text" id="letterLockHint">Bu mektubun mührü en son, 1 Ocak 2027 · 00:00'da kırılacak.</p>
+            <div class="lock-countdown-chip" data-countdown-target="letter">--g · --s · --dk · --sn</div>
+          </div>
+
+          <!-- Full Readable Unfolded Parchment Letter -->
+          <article id="letterPaper" class="letter-paper" aria-hidden="true">
+            <div class="letter-paper-inner">
+              <div class="letter-ornament" aria-hidden="true">✦ · ✦</div>
+              <p class="letter-date" id="letterDate"></p>
+              <h3 class="letter-salutation" id="letterSalutation"></h3>
+              <div class="letter-body" id="letterBody"></div>
+              <div class="letter-signoff">
+                <p class="letter-closing" id="letterClosing"></p>
+                <p class="letter-signature" id="letterSignature"></p>
+              </div>
+              <div class="letter-actions">
+                <button id="closeLetterBtn" class="btn btn-parchment" type="button">Zarfı Kapat</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Secret Preview & Letter Editor Modal (3x Enter -> code) -->
+  <div id="secretCodeModal" class="secret-modal hidden" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle">
+    <div class="secret-modal-backdrop" id="secretModalBackdrop"></div>
+    <div class="secret-modal-card" id="secretModalCard">
+      <button id="secretModalCloseBtn" class="secret-modal-close" type="button" aria-label="Kapat">×</button>
+
+      <!-- View 1: Code Authentication -->
+      <div id="secretAuthView">
+        <h3 id="secretModalTitle" class="secret-modal-title">Özel Önizleme</h3>
+        <p class="secret-modal-desc" id="secretModalDesc">Kilitli içerikleri test etmek ve mektubu düzenlemek için kodu gir.</p>
+        <form id="secretCodeForm" class="secret-form" autocomplete="off" novalidate>
+          <label for="secretCodeInput" class="sr-only">Önizleme kodu</label>
+          <input
+            type="password"
+            id="secretCodeInput"
+            class="secret-input"
+            placeholder="Kodu yaz..."
+          />
+          <button type="submit" class="btn btn-gold btn-sm">Aç</button>
+        </form>
+        <p id="secretCodeError" class="secret-error hidden" role="alert"></p>
+      </div>
+
+      <!-- View 2: Lock Preview Toggle & Live Letter Editor -->
+      <div id="secretEditorView" class="secret-editor-view hidden">
+        <h3 class="secret-modal-title secret-editor-title">Önizleme &amp; Mektup Düzenle</h3>
+        <div class="secret-panel-actions">
+          <button id="secretToggleLockBtn" class="btn btn-ghost btn-sm" type="button">
+            🔒 Gerçek Tarihe Dön
+          </button>
+          <button id="secretViewSiteBtn" class="btn btn-ghost btn-sm" type="button">
+            Siteyi Gör
+          </button>
+        </div>
+
+        <form id="letterEditorForm" class="secret-editor-form" autocomplete="off" novalidate>
+          <div class="secret-field">
+            <label for="editNameInput" class="secret-label">Adın (İmza)</label>
+            <input
+              type="text"
+              id="editNameInput"
+              class="secret-input secret-field-input"
+              placeholder="Örn: İbrahim"
+            />
+          </div>
+
+          <div class="secret-field">
+            <label for="editSalutationInput" class="secret-label">Hitap</label>
+            <input
+              type="text"
+              id="editSalutationInput"
+              class="secret-input secret-field-input"
+              placeholder="Canım Sevgilim,"
+            />
+          </div>
+
+          <div class="secret-field">
+            <label for="editLetterBodyInput" class="secret-label">Mektup Notun</label>
+            <textarea
+              id="editLetterBodyInput"
+              class="secret-textarea"
+              rows="6"
+              placeholder="Paragraflar arasında bir boş satır bırakabilirsin..."
+            ></textarea>
+          </div>
+
+          <div class="secret-field">
+            <label for="editClosingInput" class="secret-label">Kapanış</label>
+            <input
+              type="text"
+              id="editClosingInput"
+              class="secret-input secret-field-input"
+              placeholder="Nice güzel yıllara, hep el ele..."
+            />
+          </div>
+
+          <div class="secret-editor-footer">
+            <button type="submit" class="btn btn-gold btn-sm">Kaydet &amp; Uygula</button>
+            <button id="downloadDataJsBtn" class="btn btn-ghost btn-sm" type="button">
+              💾 data.js İndir
+            </button>
+            <button id="resetLetterEditsBtn" class="btn-subtle secret-reset-btn" type="button">
+              Varsayılana Sıfırla
+            </button>
+          </div>
+        </form>
+
+        <p class="secret-helper-note">
+          Değişiklikler tarayıcıda anında kaydedilir. Siteyi yayınlamadan önce
+          'data.js İndir' ile indirip klasördeki data.js ile değiştirirsen kalıcı olur.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Synced Floating Mini-Player -->
+  <aside id="miniPlayer" class="mini-player hidden" aria-label="Mini müzik çalar">
+    <div class="mini-cover-wrap" id="miniCoverWrap">
+      <img id="miniCoverImg" src="" alt="" />
+    </div>
+    <button id="miniJumpBtn" class="mini-info" type="button" title="Plak çalara git">
+      <span class="mini-title" id="miniTitle">Dilerim Ki</span>
+      <span class="mini-artist" id="miniArtist">Dolu Kadehi Ters Tut</span>
+    </button>
+    <div class="mini-controls">
+      <button id="miniPlayBtn" class="mini-btn mini-btn-play" type="button" aria-label="Oynat veya duraklat">
+        <svg id="miniPlayIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg id="miniPauseIcon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+      <button id="miniNextBtn" class="mini-btn" type="button" aria-label="Sonraki şarkı">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Accessible Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="lightboxCloseBtn" class="lightbox-close" type="button" aria-label="Kapat">×</button>
+      <button id="lightboxPrevBtn" class="lightbox-nav lightbox-prev" type="button" aria-label="Önceki fotoğraf">‹</button>
+      <button id="lightboxNextBtn" class="lightbox-nav lightbox-next" type="button" aria-label="Sonraki fotoğraf">›</button>
+
+      <div class="lightbox-polaroid">
+        <div class="lightbox-img-wrap">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <div class="lightbox-caption">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxNote" class="lightbox-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Shared Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
