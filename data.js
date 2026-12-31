@@ -418,12 +418,13 @@ window.SITE_DATA = {
     dateLabel: "Aralık 2026 — 1. Yılımızın Ardından",
     salutation: "Canım Sevgilim,",
     paragraphs: [
-      "Şimdi geriye dönüp baktığımda, birinci yılımızın ne kadar hızlı ama ne kadar dolu geçtiğine inanamıyorum. İlk kahvemizden bu yılbaşı gecesine kadar biriktirdiğimiz her gülüş, her fotoğraf ve her uzun sohbet benim için çok kıymetli.",
-      "Bu bir yılda sadece güzel günleri paylaşmadık; birbirimizi gerçekten anlamayı, sabretmeyi, küçük şeylerden büyük mutluluklar çıkarmayı da öğrendik. Sen hayatıma girdiğinden beri ev dediğim şey bir yer değil, senin sesin ve varlığın oldu.",
-      "Yeni bir yıla girerken senden tek dileğim hep böyle içten, hep böyle sevgi dolu kalman. Elbette yolumuza yeni şehirler, yeni şarkılar, sürprizler ve belki biraz da telaşlı günler çıkacak — ama hepsine seninle yürümek benim için dünyanın en güzel heyecanı.",
-      "Birinci yılımız kutlu olsun sevgilim. 2027 bize daha çok kahkaha, daha çok sarılma ve bu küçük siteye ekleyeceğimiz yüzlerce yeni anı getirsin.",
+      "Kocaman bir 1 yıl! ❤️",
+      "Gerçekten o kadar hızlı geçti ki geriye dönüp baktığımda ne kadar da güzel anılarımız olmuş, ne kadar da eğlendiğimiz günler olmuş. Ama biz hep üzüldüğümüz, kırıldığımız zamanları hatırlamışız. İkimiz de böyle hissettiğimiz zamanlarda buraya gelip bu güzel anlarımıza bakacağız ki her şeyin kötü olmadığını, güzel şeylerin de olduğunu hatırlayalım sevgilim. 🤍",
+      "Çok seviyorum seni bir tanem; ellerini, yüzünü, BURNUNU, saçını, gözlerini çooook seviyorum. İyi ki girdin hayatıma, iyi ki benimlesin. Hep benimle kal, olur mu? 🩷 Her yaşadığımız olaydan sonra ne kadar şanslı olduğumu anlıyorum. Olaylara verdiğin tepkiler, birbirimizi kırmaktan korkmamız, birbirimizle yarışmak yerine destek olmaya çalışmamız o kadar kıymetli ki bizim için... Her şey için teşekkür ederim. 💜 İnşallah bu yeni yılda da mutluluğumuz devam eder, hatta daha ileri aşamalara taşınır ki ben bundan eminim bebeğim. Bir tanecik sevgilim benim, seviyorum seni! 💖",
+      "Hem biraz heyecanlı olsun diye hem de her gün merakla aç diye hepsini bir anda değil de gün gün açılmasını istedim. (Pazarlama stratejisi 😁💛)",
+      "IZGECRZFETFUEYTVNZ2V6Y3PPRSHK6LTMVXF643FNZUV6Y3PNTPXGZLWNF4W64TVNVJTOQZU",
     ],
     closing: "Nice güzel yıllara, hep el ele...",
-    signature: "— Senin Adın",
+    signature: "— Minnoşşşunnnnn",
   },
 };
