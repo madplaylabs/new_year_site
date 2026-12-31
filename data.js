@@ -28,7 +28,7 @@ window.SITE_DATA = {
   // Müziklerimiz her zaman açık; fotoğraflar her gün adım adım açılır;
   // 6 sürpriz not kartı 31 Aralık'ta tek seferde, mektup ise en son 1 Ocak 2027'de açılır.
   lockConfig: {
-    enabled: true,
+    enabled: false,
     // Gizli önizleme kodu: 3 kez hızlıca Enter tuşuna basıp bu kodu girerek tüm kilitleri test edebilirsin.
     secretCode: "araba",
     notesUnlockAt: "2026-12-31T00:00:00",
